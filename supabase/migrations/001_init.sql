@@ -1,0 +1,2 @@
+-- utool initial schema - placeholder, tables to be added in MVP
+-- No secrets or user data in migrations.
