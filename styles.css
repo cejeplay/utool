@@ -27,3 +27,34 @@ button { font: inherit; cursor: pointer; border-radius: 999px; padding: 14px 20p
 .hint { color: #888; font-size: 0.9rem; line-height: 1.5; }
 .info { color: #888; font-size: 0.9rem; line-height: 1.6; text-align: center; }
 .info p { margin: 8px 0; }
+.nav { margin-bottom: 8px; }
+.nav a { color: #999; text-decoration: none; font-size: 0.95rem; }
+.nav a:hover { color: #fff; }
+.tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+.tool-card { display: block; background: #111; border: 1px solid #222; border-radius: 16px; padding: 20px 16px; color: #fff; text-decoration: none; }
+.tool-card strong { display: block; font-size: 1.15rem; margin: 10px 0 6px; }
+.tool-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: #fff; color: #000; font-weight: 800; font-size: 1.4rem; }
+.tool-desc { display: block; color: #aaa; font-size: 0.9rem; line-height: 1.5; }
+.tool-tag { display: inline-block; margin-top: 12px; color: #4ade80; font-size: 0.8rem; }
+.topbar { display: flex; align-items: center; gap: 8px; background: #111; border: 1px solid #222; border-radius: 999px; padding: 8px 12px; margin-bottom: 12px; font-size: 0.95rem; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #666; flex: none; }
+.dot.live { background: #4ade80; }
+.muted { color: #888; font-size: 0.85rem; margin-left: auto; }
+button.small { padding: 8px 14px; font-size: 0.9rem; }
+.section-title { font-size: 1.05rem; margin: 20px 0 10px; }
+.park-card { background: #111; border: 1px solid #222; border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+.park-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.park-head strong { display: block; font-size: 1.05rem; }
+.park-district { display: block; color: #888; font-size: 0.85rem; margin-top: 4px; }
+.vac-row { display: flex; align-items: baseline; gap: 10px; margin: 12px 0 8px; }
+.vac-big { font-size: 3rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.vac-big.green { color: #4ade80; } .vac-big.amber { color: #facc15; } .vac-big.red { color: #f87171; } .vac-big.grey { color: #888; }
+.vac-total { color: #999; }
+.badge { margin-left: auto; font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+.badge.green { background: #14532d; color: #4ade80; } .badge.amber { background: #422006; color: #facc15; } .badge.red { background: #450a0a; color: #f87171; } .badge.grey { background: #222; color: #aaa; }
+.bar-fill.green { background: #4ade80; } .bar-fill.amber { background: #facc15; } .bar-fill.red { background: #f87171; } .bar-fill.grey { background: #444; }
+.park-card .hint { margin: 6px 0 0; text-align: left; }
+input[type="search"], select { width: 100%; font: inherit; color: #fff; background: #000; border: 1px solid #333; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+.result-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; background: #111; border: 1px solid #222; border-radius: 12px; padding: 12px; margin-bottom: 8px; }
+.result-row strong { display: block; font-size: 0.95rem; }
+@media (max-width: 480px) { .tool-grid { grid-template-columns: 1fr; } }
