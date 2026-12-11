@@ -5,3 +5,6 @@ A simple website with many small tools. Remember one URL, log in, use cross-devi
 Live: https://cejeplay.github.io/utool/
 
 Stack: GitHub Pages (frontend), Supabase (auth + database, migrations in supabase/migrations/).
+
+## Tools
+- Sound Meter: live dB measurement using the microphone, processed locally on the device. No audio is recorded or uploaded. Approximate only, not a professional meter.
