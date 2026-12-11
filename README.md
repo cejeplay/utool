@@ -8,3 +8,5 @@ Stack: GitHub Pages (frontend), Supabase (auth + database, migrations in supabas
 
 ## Tools
 - Sound Meter: live dB measurement using the microphone, processed locally on the device. No audio is recorded or uploaded. Approximate only, not a professional meter.
+
+GitHub API push verified 2026-12-11.
