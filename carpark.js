@@ -92,8 +92,12 @@
       var name = info ? info.name : id;
       var st = statusFor(v, info);
       var vac = (v && v.type === 'A' && v.vacancy >= 0) ? String(v.vacancy) : '--';
-      var total = (info && info.space != null) ? ' / ' + info.space + ' lots' : '';
-      var pct = (info && info.space && v && v.vacancy >= 0) ? Math.max(0, Math.min(100, (v.vacancy / info.space) * 100)) : 0;
+      var hasTotal = !!(info && info.space > 0);
+      var total = hasTotal ? ' / ' + info.space + ' lots' : '';
+      var pct = (hasTotal && v && v.vacancy >= 0) ? Math.max(0, Math.min(100, (v.vacancy / info.space) * 100)) : 0;
+      var barHtml = hasTotal
+        ? '<div class="bar"><div class="bar-fill ' + st.cls + '" style="width:' + pct + '%"></div></div>'
+        : '<p class="hint">Total not published by the operator.</p>';
       var last = (v && v.lastupdate) ? 'Operator updated ' + esc(v.lastupdate) : 'Operator time unknown';
       var extra = [];
       if (info && info.price != null) extra.push('$' + info.price + '/hr');
@@ -106,7 +110,7 @@
         '<div class="vac-row"><span class="vac-big ' + st.cls + '">' + vac + '</span>' +
         '<span class="vac-total">empty' + esc(total) + '</span>' +
         '<span class="badge ' + st.cls + '">' + st.label + '</span></div>' +
-        '<div class="bar"><div class="bar-fill ' + st.cls + '" style="width:' + pct + '%"></div></div>' +
+        barHtml +
         '<p class="hint">' + esc(info ? info.address : '') + '</p>' +
         '<p class="hint">' + last + (extra.length ? ' &middot; ' + esc(extra.join(' &middot; ')) : '') + '</p>' +
         '</article>';
@@ -124,7 +128,7 @@
     resultsEl.innerHTML = list.slice(0, 20).map(function (r) {
       var already = selected.indexOf(r.id) !== -1;
       return '<div class="result-row"><div><strong>' + esc(r.name) + '</strong>' +
-        '<span class="park-district">' + esc(r.district) + (r.space != null ? ' &middot; ' + r.space + ' lots' : '') + '</span></div>' +
+        '<span class="park-district">' + esc(r.district) + (r.space > 0 ? ' &middot; ' + r.space + ' lots' : ' &middot; total not published') + '</span></div>' +
         '<button class="ghost small" data-add="' + esc(r.id) + '"' + (already ? ' disabled' : '') + '>' + (already ? 'Added' : 'Add') + '</button></div>';
     }).join('');
     resultsEl.querySelectorAll('[data-add]').forEach(function (btn) {
