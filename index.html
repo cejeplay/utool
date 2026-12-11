@@ -3,55 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>utool — Sound Meter</title>
+<title>utool — your tools</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main class="wrap">
 <header>
 <h1>utool</h1>
-<p class="sub">Sound Meter — check noise on your phone</p>
+<p class="sub">Your tools. One URL, use cross-device for life.</p>
 </header>
 
-<section class="meter-card" aria-label="Sound meter">
-<div class="db-row">
-<span id="dbValue" class="db">--</span>
-<span class="unit">dB</span>
-</div>
-<div id="dbLabel" class="label">Tap Start to measure</div>
+<div class="tool-grid">
+<a class="tool-card" href="sound.html">
+<span class="tool-icon">♪</span>
+<strong>Sound Meter</strong>
+<span class="tool-desc">Check noise on your phone. Live dB, processed locally, nothing uploaded.</span>
+<span class="tool-tag">Live &middot; on-device</span>
+</a>
 
-<div class="bar" aria-hidden="true"><div id="barFill" class="bar-fill"></div></div>
-<div class="scale"><span>20</span><span>60</span><span>100</span><span>120</span></div>
-
-<canvas id="graph" width="600" height="120" aria-label="Sound level history graph"></canvas>
-
-<div class="stats">
-<div><span class="stat-label">Avg</span><strong id="avgValue">--</strong></div>
-<div><span class="stat-label">Peak</span><strong id="peakValue">--</strong></div>
-<div><span class="stat-label">Min</span><strong id="minValue">--</strong></div>
-<div><span class="stat-label">Max</span><strong id="maxValue">--</strong></div>
+<a class="tool-card" href="carpark.html">
+<span class="tool-icon">P</span>
+<strong>Car Park Vacancy</strong>
+<span class="tool-desc">Pick your car park, see empty lots live. Hong Kong Transport Department data.</span>
+<span class="tool-tag">Live &middot; data.gov.hk</span>
+</a>
 </div>
 
-<div class="controls">
-<button id="startBtn" class="primary">Start measuring</button>
-<button id="resetBtn" class="ghost">Reset</button>
-</div>
-
-<div id="status" class="status" role="status"></div>
-</section>
-
-<section class="cal-card">
-<label for="calSlider">Calibration offset: <strong id="calValue">+0 dB</strong></label>
-<input id="calSlider" type="range" min="-20" max="20" step="1" value="0">
-<p class="hint">iPhone mics are not calibrated, so this is approximate. If you compare it once to a known meter, adjust this offset and it will be remembered on this device.</p>
-</section>
-
-<section class="info">
-<p>Audio is processed locally on your phone. Nothing is recorded or uploaded.</p>
-<p>Approximate only — not a professional sound level meter, and not for legal use.</p>
-<p class="hint">On iPhone, tap Start, then allow Microphone. If you denied it before, go to Settings &gt; Safari &gt; Microphone, or Settings &gt; Privacy &amp; Security &gt; Microphone &gt; Safari.</p>
-</section>
+<p class="info">More tools coming. Your picks are saved on this device for now, cross-device sync is next.</p>
 </main>
-<script src="app.js"></script>
 </body>
 </html>
