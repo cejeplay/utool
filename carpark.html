@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>utool — Car Park Vacancy</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+<nav class="nav"><a href="index.html">&larr; utool</a></nav>
+<header>
+<h1>Car Park Vacancy</h1>
+<p class="sub">Hong Kong &middot; private cars &middot; live from data.gov.hk</p>
+</header>
+
+<div class="topbar" role="status">
+<span id="liveDot" class="dot"></span>
+<span id="updatedAgo">Loading&hellip;</span>
+<span id="nextRefresh" class="muted"></span>
+<button id="refreshBtn" class="ghost small">Refresh</button>
+</div>
+<div id="status" class="status"></div>
+
+<section aria-label="My car parks">
+<h2 class="section-title">My car parks</h2>
+<div id="cards"></div>
+<p id="emptyState" class="hint">No car park selected yet. Search below to add one.</p>
+</section>
+
+<section class="cal-card" aria-label="Add a car park">
+<h2 class="section-title">Add a car park</h2>
+<input id="searchInput" type="search" placeholder="Search by name, district or address&hellip;" autocomplete="off">
+<select id="districtSelect" aria-label="Filter by district"><option value="">All districts</option></select>
+<div id="results"></div>
+<p id="searchHint" class="hint">Tap a car park name to add it. The full list loads only when you search, so this page stays fast.</p>
+</section>
+
+<section class="info">
+<p>Data: Transport Department, Parking Vacancy Data (One-Stop Version) via data.gov.hk. Real-time, no login needed.</p>
+<p>Vacancy is the number of empty private-car lots. &ldquo;No data&rdquo; means the operator did not report a number, &ldquo;Closed&rdquo; means the car park is closed. Always check the time shown on each card &mdash; some operators update every few minutes, others less often.</p>
+</section>
+</main>
+<script src="carpark.js"></script>
+</body>
+</html>
